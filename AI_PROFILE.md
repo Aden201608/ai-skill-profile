@@ -5,12 +5,12 @@
 > 作用域：用户级（`~/.workbuddy/skills/`），对本机所有项目/工作区通用；不跨设备自动同步，需重新推送。
 
 **档案版本**：2026-11-30
-**技能总数**：28（用户级）+ 平台内置能力
+**技能总数**：30（用户级）+ 平台内置能力
 **同步方式**：变更即推送 + 每日兜底（见文末「同步机制」）
 
 ---
 
-## 一、已装技能清单（28 个）
+## 一、已装技能清单（30 个）
 
 ### 📄 文档办公类
 | 技能名 | 显示名 | 用途 | 版本 |
@@ -49,6 +49,8 @@
 | exercise-gen | 智能出题助手 | 按年级/学科/教材/难度出语数英等试卷，带答案与评分标准 | 1.0.0 |
 | learning-eval | 学情分析助手 | 真实答题数据→薄弱点→个性化建议（不编造统计数字） | 1.0.0 |
 | primary-english-coach | 小学生英语启蒙与作文陪练 | 1-3 年级单词跟读游戏，3-6 年级作文逐句陪写批改 | 1.0.0 |
+| edu-leveled-reading | 原版阅读路线规划 | 分级选书/伴读提问/进阶标准，从绘本到章节书的爬坡路线（不推销购书渠道） | 1.0.0 |
+| primary-reading-writing-coach | 小学阅读与写作教练 | 中文阅读写作陪练 + 语文作业批改 + 错因分析（一轮一问、不伪造分数） | 1.1.2 |
 
 ### 📊 图表与数据类
 | 技能名 | 显示名 | 用途 | 版本 |
@@ -80,6 +82,7 @@
 - **记忆**："记住这个/以后都这样/复盘/记忆体检"只由 smart-memory-agent 落盘；self-improving-agent-pro 只出报告，不得声称"已记住"。
 - **建站/应用**：本地网站 → zhenglubin-ai-web-site；单页原型 → prototype-html；内容 IP → book-ip-to-app；秒哒 → miaoda-app-builder；XAgent → 10knet（使用前必须告知 token 会发往 x.10knet.com）；持久化/登录/上线 → 内置 cloud-service + 发布为应用。
 - **教育**：日常作业 → homework-tutor；持续困难 → learning-disability-intervention；知识点做卡 → flashcard-coach；方法论库只作参考。
+- **阅读与中文写作**：分级选书/原版娃爬坡/伴读提问 → edu-leveled-reading；中文阅读与作文陪练/语文作业批改 → primary-reading-writing-coach。读写类走阅读写作教练、数学等走作业辅导、错因统一归 learning-eval。
 - **图表/知识库**：离线 HTML 图表 → hbisscm-smart-charts；表格内图表 → 内置 sheetagent；"知识库"默认内置资料库，明确说 ima 才用 ima-skills。
 
 ### 儿童辅导硬边界（家长陪伴场景）
@@ -92,6 +95,7 @@
 
 ## 三、安全与边界审核记录（最新在前）
 
+- [2026-11-30] 阅读写作 2 技能（edu-leveled-reading / primary-reading-writing-coach）：纯文档型，敏感词扫描无命中；边界健康（不推销购书渠道、一轮一问、不给可抄整篇、不伪造分数、不诊断障碍）。无新增冲突。
 - [2026-11-30] 学习闭环 4 技能（mistake-collection-system / exercise-gen / learning-eval / primary-english-coach）：正文与脚本安全扫描无危险信号；边界为错因归错题本、答案交家长、学情需真实数据、英语单词走陪练，无新增冲突。
 - [2026-11-30] 全量审计 24+ 技能：16 处冲突（严重5/中等8/轻微3），用户裁定全保留、靠边界规则避免抢答。无恶意/安全问题。
 - [2026-11-30] 批量安装 10 技能：危险词扫描无命中；10knet-all-purpose-app-builder 读 XAgent token 并访问 x.10knet.com（使用前必须告知用户）。
@@ -109,6 +113,7 @@
 - **变更即推送**：每次安装/删除/修改技能后，AI 自动重新生成本档案并推送到 GitHub 仓库。
 - **每日兜底**：定时自动化任务每天同步一次本机技能清单，防止漏推。
 - **数据源**：`~/.workbuddy/skills/*/SKILL.md` 的 frontmatter（名称、显示名、用途、版本）。
-- **仓库**：`ai-skill-profile`（私有），GitHub 账号 Aden201608。
+- **仓库**：`ai-skill-profile`（公开，2026-11-30 由私有改为公开），GitHub 账号 Aden201608。
+- **写入权限实测（2026-11-30）**：GitHub 连接器（Copilot MCP，`api.githubcopilot.com/mcp`）仅能读取公开仓库——公开仓库读取成功、私有仓库读写 404、建仓 403、写入公开仓库 403。结论：该连接无写入权限，自动同步不可行；档案由用户手动上传维护，每日兜底任务预期失败（待改 PAT 或关闭）。
 
 > 换设备复原：clone 本仓库 → 读 `AI_PROFILE.md` → 按技能清单重装 → 按边界规则恢复配置。
